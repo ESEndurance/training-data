@@ -1,2 +1,2 @@
-garminconnect>=0.2.20
+garminconnect==0.3.22  # last version verified working (Dec 2026); upgrade deliberately
 tzdata

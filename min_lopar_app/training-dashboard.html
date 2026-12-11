@@ -346,8 +346,9 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(
       </div>
       <div class="chart-wrap" style="height:160px"><canvas id="tlChart"></canvas></div>
       <div class="legend" style="margin-top:8px">
-        <span style="color:#f97316">&#9679; Vecko-senindex</span>
-        <span style="color:#38bdf8">- - 3-veckors snitt</span>
+        <span style="color:var(--dim)">&#9632; Vecko-senindex</span>
+        <span style="color:#F93822">&#9644; 3-veckors snitt</span>
+        <span style="color:var(--dim)">&#9632; Normal variation</span>
       </div>
     </div>
   </div>
@@ -365,13 +366,14 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(
       <div class="chart-wrap" style="height:220px"><canvas id="aePHchart"></canvas></div>
     </div>
     <div class="card">
-      <div class="card-title">Aerob effektivitet - trend</div>
+      <div class="card-title">Löpekonomi (aerob effektivitet) - trend</div>
       <div class="controls">
         <label>Referensfart</label>
         <select class="ctrl-sel" id="aePaceSel" onchange="renderAETrend()"></select>
       </div>
       <div class="chart-wrap" style="height:220px"><canvas id="aeTrendChart"></canvas></div>
-      <div style="font-size:10px;color:var(--muted);margin-top:8px">AE = (m/s) / (puls/100). Stigande kurva = forbattrad lopekonomi.</div>
+      <div style="font-size:10px;color:var(--muted);margin-top:8px">AE = (m/s) / (puls/100) vid vald fart. Stigande kurva = bättre löpekonomi.</div>
+      <div class="legend" style="margin-top:8px"><span style="color:#F93822">&#9644; 7 dagars snitt</span><span style="color:var(--dim)">&#9679; Enskilda dagar</span><span style="color:var(--dim)">&#9632; Normal variation</span></div>
     </div>
   </div>
 </div>
@@ -382,9 +384,10 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(
     <div class="card-title">Load Index - akut (7d) vs kronisk (42d)</div>
     <div class="chart-wrap" style="height:300px"><canvas id="loadChart"></canvas></div>
     <div class="legend" style="margin-top:12px">
-      <span style="color:#94a3b8">&#9679; Daglig load</span>
-      <span style="color:#f97316">&#9679; Akut 7d - trotthet</span>
-      <span style="color:#22c55e">&#9679; Kronisk 42d - fitness</span>
+      <span style="color:var(--dim)">&#9632; Daglig load</span>
+      <span style="color:#F93822">&#9644; 7 dagars snitt (akut, trötthet)</span>
+      <span style="color:var(--dim)">- - 42 dagars snitt (kronisk, fitness)</span>
+      <span style="color:var(--dim)">&#9632; Normal variation (7 dagars snitt)</span>
     </div>
   </div>
 </div>
@@ -440,9 +443,10 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(
     <div class="chart-wrap" style="height:260px"><canvas id="hsLoadChart"></canvas></div>
     <div class="legend" style="margin-top:10px">
       <span style="color:var(--dim)">&#9632; Träningsbelastning per dag</span>
-      <span style="color:#f97316">&#9644; Belastning, 7 dagars snitt</span>
+      <span style="color:#E8E8E8">&#9644; Belastning, 7 dagars snitt</span>
       <span style="color:#F93822">&#9644; HRV, 7 dagars snitt</span>
       <span style="color:var(--dim)">- - HRV-baslinje</span>
+      <span style="color:var(--dim)">&#9632; Normal variation</span>
     </div>
   </div>
 
@@ -452,7 +456,8 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(
     <div class="chart-wrap" style="height:240px"><canvas id="hsStressChart"></canvas></div>
     <div class="legend" style="margin-top:10px">
       <span style="color:#F93822">&#9644; Stress, 7 dagars snitt</span>
-      <span style="color:#38bdf8">&#9644; Body Battery-topp, 7 dagars snitt</span>
+      <span style="color:#E8E8E8">&#9644; Body Battery-topp, 7 dagars snitt</span>
+      <span style="color:var(--dim)">&#9632; Normal variation</span>
       <span style="color:var(--dim)">&#9679; Enskilda dagar</span>
     </div>
   </div>
@@ -463,6 +468,7 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(
       <div class="chart-wrap" style="height:230px"><canvas id="hsRhrChart"></canvas></div>
       <div class="legend" style="margin-top:10px">
         <span style="color:#F93822">&#9644; 7 dagars snitt</span>
+        <span style="color:var(--dim)">&#9632; Normal variation</span>
         <span style="color:var(--dim)">&#9679; Enskilda nätter</span>
       </div>
     </div>
@@ -472,6 +478,7 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(
       <div class="legend" style="margin-top:10px">
         <span style="color:#F93822">&#9644; 7 dagars snitt</span>
         <span style="color:var(--dim)">- - 7 timmar</span>
+        <span style="color:var(--dim)">&#9632; Normal variation</span>
         <span style="color:var(--dim)">&#9632; Enskilda nätter</span>
       </div>
     </div>
@@ -483,10 +490,11 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(
       <p class="hs-lead">Djupsömn, REM och lätt sömn per natt. Linjen är andelen djup + REM, sju dagars snitt.</p>
       <div class="chart-wrap" style="height:230px"><canvas id="hsStageChart"></canvas></div>
       <div class="legend" style="margin-top:10px">
-        <span style="color:#3b82f6">&#9632; Djup</span>
-        <span style="color:#a78bfa">&#9632; REM</span>
+        <span style="color:#F93822">&#9632; Djup</span>
+        <span style="color:#f9735f">&#9632; REM</span>
         <span style="color:var(--dim)">&#9632; Lätt</span>
-        <span style="color:#F93822">&#9644; Djup + REM, %</span>
+        <span style="color:#E8E8E8">&#9644; Djup + REM %, 7 dagars snitt</span>
+        <span style="color:var(--dim)">&#9632; Normal variation</span>
       </div>
     </div>
     <div class="card">
@@ -494,6 +502,7 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(
       <p class="hs-lead" id="hsTimingLead">Varje stapel är en natt, från läggdags till uppvaknande.</p>
       <div class="chart-wrap" id="hsTimingWrap" style="height:230px"><canvas id="hsTimingChart"></canvas></div>
       <div class="hs-empty" id="hsTimingEmpty" style="display:none"></div>
+      <div class="legend" style="margin-top:10px"><span style="color:#F93822">&#9644; Läggdags, 7 dagars snitt</span><span style="color:var(--dim)">&#9632; Normal variation</span><span style="color:var(--dim)">&#9632; Enskilda nätter</span></div>
     </div>
   </div>
 
@@ -558,8 +567,8 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(
     </div>
     <div class="chart-wrap" style="height:220px"><canvas id="rdDriftChart"></canvas></div>
     <div class="legend" style="margin-top:10px">
-      <span style="color:#f97316">&#9679; Marktid (ms)</span>
-      <span style="color:#38bdf8">&#9679; Vertikal oscillation (mm)</span>
+      <span style="color:#F93822">&#9679; Marktid (ms)</span>
+      <span style="color:#E8E8E8">&#9679; Vertikal oscillation (mm)</span>
     </div>
   </div>
 
@@ -929,13 +938,14 @@ function renderTendonPanel(){
   }
 
   // Chart: last 12 weeks of weekly tendon load
-  const chartLabels=[], barData=[], lineData=[];
+  const chartLabels=[], barData=[], lineData=[], tlLo=[], tlHi=[];
   for(let i=11;i>=0;i--){
     const wOff = calOffset - i;
     const wl = weekTendonLoad(wOff);
     const ws2 = weekStart(wOff);
     chartLabels.push((ws2.getDate())+'/'+(ws2.getMonth()+1));
     barData.push(wl);
+    { const w8=[]; for(let k=7;k>=0;k--) w8.push(weekTendonLoad(wOff-k)); const m=hsMean(w8), sd=hsSd(w8)||0; tlLo.push(Math.max(0,m-sd)); tlHi.push(m+sd); }
     // 3w rolling avg for chart
     if(i<=8){
       const a3=[weekTendonLoad(wOff-3),weekTendonLoad(wOff-2),weekTendonLoad(wOff-1)];
@@ -952,8 +962,9 @@ function renderTendonPanel(){
     data:{
       labels: chartLabels,
       datasets:[
-        {type:'bar',  data:barData,  backgroundColor:'rgba(249,118,22,.55)', borderColor:'#f97316', borderWidth:1, borderRadius:4, order:2},
-        {type:'line', data:lineData, borderColor:'#38bdf8', backgroundColor:'transparent', borderDash:[5,4], pointRadius:3, pointBackgroundColor:'#38bdf8', tension:.4, borderWidth:2, order:1}
+        ...brBand(tlLo,tlHi),
+        {type:'bar',  data:barData,  backgroundColor:BR_BAR, borderRadius:4, order:2},
+        {type:'line', data:lineData, borderColor:BR_RED, backgroundColor:'transparent', pointRadius:0, tension:.25, borderWidth:2.5, order:1}
       ]
     },
     options:{
@@ -1007,7 +1018,15 @@ function resetZones(){
 let DATA={activities:[],health:[],blocks:[]};
 let calOffset=0;
 const CH={};
-const HR_COLORS=['#64748b','#3b82f6','#22c55e','#f59e0b','#f97316','#ef4444'];
+// Brandfärger för alla diagram
+const BR_RED='#F93822', BR_LIGHT='#E8E8E8', BR_MUTED='#8A8A8A', BR_BAR='rgba(230,230,240,.24)', BR_DOT='rgba(230,230,240,.32)';
+const HR_COLORS=['#64748b','#3b82f6','#22c55e','#f59e0b','#f97316','#ef4444'];   // intensitetszoner: originalfärger
+// Normal variation: rullande medel +- 1 SD över de senaste n värdena (som HRV-baslinjen)
+function brRollBand(vals,n,minN){ const lo=[],hi=[]; vals.forEach((_,i)=>{ const w=vals.slice(Math.max(0,i-n+1),i+1).filter(v=>v!=null&&!isNaN(v));
+  if(w.length>=minN){ const m=hsMean(w), sd=hsSd(w)||0; lo.push(m-sd); hi.push(m+sd); } else { lo.push(null); hi.push(null); } }); return {lo,hi}; }
+// Två datasets som tillsammans ritar det grå fältet (övre kant + nedre kant fylld upp till den övre)
+function brBand(lo,hi,color,extra){ const b={type:'line',_band:true,borderWidth:0,borderColor:'transparent',pointRadius:0,pointHoverRadius:0,tension:.25,order:9,...(extra||{})};
+  return [{...b,label:'_hi',data:hi,fill:false},{...b,label:'Normal variation',data:lo,backgroundColor:color||'rgba(255,255,255,.08)',fill:'-1'}]; }
 const PC_COLORS=['#64748b','#3b82f6','#22c55e','#f59e0b','#f97316','#ef4444','#c026d3'];
 const DAYS=['Man','Tis','Ons','Tor','Fre','Lor','Son'];
 
@@ -1088,6 +1107,8 @@ function mockData(){
 Chart.defaults.color='#5a5a70';
 Chart.defaults.font.family='Segoe UI,system-ui,sans-serif';
 Chart.defaults.font.size=11;
+Chart.defaults.plugins.tooltip.filter=i=>!i.dataset._band;
+Chart.defaults.plugins.legend.labels.filter=(it,d)=>!d.datasets[it.datasetIndex]._band;
 const grd={color:'rgba(255,255,255,0.05)',tickColor:'transparent'};
 const tck={padding:7};
 function kill(k){if(CH[k]){CH[k].destroy();delete CH[k];}}
@@ -1533,68 +1554,54 @@ function renderAE(){
   renderAETrend();
 }
 
-// Graf B: veckogenomsnitt per 10s-intervall vid vald referensfart
+// Graf B: löpekonomi per dag vid vald referensfart, med rullande 7 dagars snitt
 function renderAETrend(){
   const tp=parseInt(document.getElementById('aePaceSel').value||300);
-
-  // Gruppera blocks per vecka, filtrera på fart +-15s
-  const weekMap={};
+  const runIds=new Set(DATA.activities.filter(a=>isRun(a.sport_type)).map(a=>a.id));
   const src = DATA.blocks.length > 0
-    ? DATA.blocks.filter(b => {
-        const act = DATA.activities.find(a => a.id === b.activity_id);
-        return act && isRun(act.sport_type);
-      })
-    : DATA.activities
-        .filter(a => isRun(a.sport_type))
+    ? DATA.blocks.filter(b=>runIds.has(b.activity_id))
+    : DATA.activities.filter(a=>isRun(a.sport_type))
         .map(a=>({pace_10s:a.pace_10s, avg_hr:a.stable_hr||a.avg_hr, date:a.date, duration_sec:a.duration_seconds}));
 
-  src.filter(b=>Math.abs(b.pace_10s-tp)<=15).forEach(b=>{
-    // Veckonyckel: ISO-vecka (måndag)
-    const d=new Date(b.date);
-    const dow=(d.getDay()+6)%7;
-    const mon=new Date(d); mon.setDate(d.getDate()-dow);
-    const wk=ymd(mon);
-    if(!weekMap[wk]) weekMap[wk]={hrSum:0,durSum:0,count:0};
-    // Viktad snittning på duration
-    const dur=b.duration_sec||60;
-    weekMap[wk].hrSum += b.avg_hr*dur;
-    weekMap[wk].durSum += dur;
-    weekMap[wk].count++;
+  // Per dag: tidsviktad snittpuls i block inom +-15 s/km från referensfarten
+  const day={};
+  src.filter(b=>b.date&&b.avg_hr&&Math.abs(b.pace_10s-tp)<=15).forEach(b=>{
+    const dur=b.duration_sec||60, d=day[b.date]||(day[b.date]={hr:0,dur:0});
+    d.hr+=b.avg_hr*dur; d.dur+=dur;
   });
-
-  const pts = Object.entries(weekMap)
-    .sort((a,b)=>a[0].localeCompare(b[0]))
-    .filter(([,v])=>v.count>=1)
-    .map(([wk,v])=>({
-      x: wk.slice(5), // MM-DD
-      y: Math.round(v.hrSum/v.durSum)  // viktad snittpuls
-    }));
-
-  // AE-kvot per vecka: (m/s) / (snittpuls/100)
-  const aePts = pts.map(p=>({
-    x: p.x,
-    y: Math.round((1000/tp)/(p.y/100)*1000)/1000
-  }));
+  const ae=hr=>Math.round((1000/tp)/(hr/100)*1000)/1000;        // (m/s) / (puls/100)
+  const dayNo=ds=>Math.round(new Date(ds+'T00:00:00').getTime()/864e5);
+  const days=Object.keys(day).sort().map(ds=>({ds,x:dayNo(ds),hr:day[ds].hr,dur:day[ds].dur}));
+  const dots=days.map(d=>({x:d.x,y:ae(d.hr/d.dur),ds:d.ds,min:Math.round(d.dur/60)}));
+  // 7 dagars snitt: alla block de senaste 7 dagarna, tidsviktat
+  // Normal variation: medel +- 1 SD över de senaste 60 dagarnas mätningar (minst 6 dagar)
+  const aeLo=[], aeHi=[]; dots.forEach(p=>{ const w=dots.filter(d=>d.x<=p.x&&p.x-d.x<60).map(d=>d.y);
+    if(w.length>=6){ const m=hsMean(w), sd=hsSd(w)||0; aeLo.push({x:p.x,y:m-sd}); aeHi.push({x:p.x,y:m+sd}); } });
+  // Linjen bryts vid uppehåll längre än 3 veckor, så att den inte dras rakt över perioder utan data
+  const line=[]; days.forEach((d,i)=>{ let hr=0,dur=0; for(let j=i;j>=0&&d.x-days[j].x<7;j--){hr+=days[j].hr;dur+=days[j].dur;}
+    if(i&&d.x-days[i-1].x>21) line.push({x:days[i-1].x+1,y:null});
+    line.push({x:d.x,y:ae(hr/dur),ds:d.ds}); });
+  // Y-axeln följer de mittersta 90 % av dagarna, så att enstaka felmätningar inte plattar till kurvan
+  const ys=dots.map(p=>p.y).sort((p,q)=>p-q), q=p=>ys[Math.min(ys.length-1,Math.max(0,Math.round(p*(ys.length-1))))];
+  const pad=ys.length?Math.max(0.03,(q(.95)-q(.05))*0.35):0, yMin=ys.length?q(.05)-pad:undefined, yMax=ys.length?q(.95)+pad:undefined;
+  const lbl=v=>{ const d=new Date(v*864e5); return d.getDate()+' '+HS_MON[d.getMonth()]+(d.getMonth()===0?' '+String(d.getFullYear()).slice(2):''); };
 
   kill('aeT');
   const ctx=document.getElementById('aeTrendChart').getContext('2d');
   CH.aeT=new Chart(ctx,{
-    type:'line',
-    data:{datasets:[{
-      data:aePts,
-      borderColor:'#a78bfa',
-      backgroundColor:'rgba(167,139,250,.1)',
-      tension:.35,fill:true,
-      pointRadius:5,
-      pointBackgroundColor:'#a78bfa'
-    }]},
-    options:{responsive:true,maintainAspectRatio:false,
+    type:'scatter',
+    data:{datasets:[
+      ...brBand(aeLo,aeHi),
+      {label:'7 dagars snitt',type:'line',data:line,borderColor:BR_RED,borderWidth:2.5,pointRadius:0,tension:.25,spanGaps:false,order:0},
+      {label:'Dag',data:dots,pointRadius:2.5,pointBackgroundColor:BR_DOT,pointBorderWidth:0,order:1}
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,animation:false,
       plugins:{legend:{display:false},tooltip:{callbacks:{
-        label:c=>`AE: ${c.raw.y} | Vecka: ${c.raw.x}`
+        label:c=>c.raw.y==null?null:(c.dataset.label==='Dag'?`${c.raw.ds}: AE ${c.raw.y} (${c.raw.min} min)`:`7 dagars snitt: ${c.raw.y}`)
       }}},
       scales:{
-        x:{type:'category',grid:grd,ticks:{...tck,maxTicksLimit:8,autoSkip:true,maxRotation:45,minRotation:45,padding:6}},
-        y:{grid:grd,ticks:{...tck,callback:v=>v.toFixed(3)},title:{display:true,text:'AE-kvot (veckogenomsnitt)',color:'#5a5a70'}}
+        x:{type:'linear',grid:grd,ticks:{...tck,maxTicksLimit:8,maxRotation:0,callback:v=>lbl(v)}},
+        y:{min:yMin,max:yMax,grid:grd,ticks:{...tck,callback:v=>v.toFixed(2)},title:{display:true,text:'AE-kvot',color:'#5a5a70'}}
       }}
   });
 }
@@ -1610,24 +1617,23 @@ function activityLoad(a){
   return Math.round(a.duration_seconds/60 * (a.avg_hr / MAX_HR_APP) * 10)/10;
 }
 function renderLoad(){
-  const today=new Date(); const labels=[],raw=[];
+  const today=new Date(), N=90, PRE=66, labels=[], raw=[];
   const byDate={};
   DATA.activities.forEach(a=>byDate[a.date]=(byDate[a.date]||0)+activityLoad(a));
-  for(let i=89;i>=0;i--){const d=new Date(today);d.setDate(today.getDate()-i);const ds=ymd(d);labels.push(ds.slice(5));raw.push(byDate[ds]||0);}
+  for(let i=N+PRE-1;i>=0;i--){const d=new Date(today);d.setDate(today.getDate()-i);const ds=ymd(d);labels.push(ds.slice(5));raw.push(byDate[ds]||0);}
   const roll=(data,n)=>data.map((_,i)=>{const sl=data.slice(Math.max(0,i-n+1),i+1);return Math.round(sl.reduce((a,b)=>a+b,0)/sl.length*10)/10;});
+  const r7=roll(raw,7), r42=roll(raw,42), band=brRollBand(r7,60,30), cut=a=>a.slice(-N);
   kill('load');
   const ctx=document.getElementById('loadChart').getContext('2d');
-  CH.load=new Chart(ctx,{type:'bar',data:{labels,datasets:[
-    {type:'bar',data:raw,backgroundColor:'rgba(148,163,184,.2)',borderColor:'rgba(148,163,184,.35)',borderWidth:1,borderRadius:2,order:3},
-    {type:'line',data:roll(raw,7),borderColor:'#f97316',backgroundColor:'transparent',pointRadius:0,tension:.4,borderWidth:2.5,order:1},
-    {type:'line',data:roll(raw,42),borderColor:'#22c55e',backgroundColor:'transparent',pointRadius:0,tension:.4,borderWidth:2.5,order:2}
-  ]},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false}},
+  CH.load=new Chart(ctx,{type:'bar',data:{labels:cut(labels),datasets:[
+    ...brBand(cut(band.lo).map(v=>v==null?null:Math.max(0,v)),cut(band.hi)),
+    {type:'bar',label:'Dag',data:cut(raw),backgroundColor:BR_BAR,barPercentage:1,categoryPercentage:.9,order:3},
+    {type:'line',label:'7 dagars snitt',data:cut(r7),borderColor:BR_RED,backgroundColor:'transparent',pointRadius:0,tension:.25,borderWidth:2.5,order:1},
+    {type:'line',label:'42 dagars snitt',data:cut(r42),borderColor:'rgba(230,230,240,.6)',borderDash:[5,4],backgroundColor:'transparent',pointRadius:0,tension:.25,borderWidth:1.5,order:2}
+  ]},options:{responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false}},
     scales:{x:{grid:grd,ticks:{...tck,maxTicksLimit:10,maxRotation:0}},y:{grid:grd,ticks:tck,title:{display:true,text:'Load Index',color:'#5a5a70'}}}}});
 }
 
-// ══════════════════════════════════
-// PAGE 3: HRV
-// ══════════════════════════════════
 // ── HRV & Sömn: samma analys som klientens återhämtningsrapport ──
 const HS_RED='#F93822', HS_DOT='rgba(230,230,240,.32)', HS_BAND='rgba(255,255,255,.08)', HS_LINE='rgba(230,230,240,.55)';
 const HS_MON=['jan','feb','mar','apr','maj','jun','jul','aug','sep','okt','nov','dec'];
@@ -1670,6 +1676,10 @@ function hsSeries(){
     const dr=out.slice(Math.max(0,i-6),i+1).filter(x=>x.deep!=null&&x.rem!=null&&x.sleep);
     o.dr7=dr.length>=3?hsMean(dr.map(x=>(x.deep+x.rem)/x.sleep*100)):null;
   });
+  // Normal variation (60 dagar, medel +- 1 SD) för övriga mått
+  out.forEach(o=>{ o.drp=(o.deep!=null&&o.rem!=null&&o.sleep)?(o.deep+o.rem)/o.sleep*100:null; });
+  out.forEach((o,i)=>{ ['rhr','sleep','stress','bb','load7','drp'].forEach(k=>{ const w=roll(i,60,k).filter(x=>x!=null);
+    if(w.length>=30){ const m=hsMean(w), sd=hsSd(w)||0; o[k+'Lo']=m-sd; o[k+'Hi']=m+sd; } }); });
   return out;
 }
 
@@ -1687,32 +1697,37 @@ function hsRenderExtra(S,labels,xAx,base){
   // A) Traningsbelastning och HRV
   kill('hsLoad');
   CH.hsLoad=new Chart(document.getElementById('hsLoadChart'),{type:'bar',data:{labels,datasets:[
+    ...brBand(S.map(o=>o.base!=null&&o.sd!=null?o.base-o.sd:null),S.map(o=>o.base!=null&&o.sd!=null?o.base+o.sd:null),hexA(HS_RED,.10),{yAxisID:'yH'}),
+    ...brBand(S.map(o=>o.load7Lo!=null?Math.max(0,o.load7Lo):null),S.map(o=>o.load7Hi??null),undefined,{yAxisID:'yL'}),
     {type:'line',label:'HRV 7d',data:S.map(o=>o.hrv7),borderColor:HS_RED,borderWidth:2.5,pointRadius:0,tension:.25,spanGaps:true,yAxisID:'yH',order:0},
     {type:'line',label:'HRV-baslinje',data:S.map(o=>o.base??null),borderColor:HS_LINE,borderDash:[5,4],borderWidth:1.5,pointRadius:0,yAxisID:'yH',order:1},
-    {type:'line',label:'Belastning 7d',data:S.map(o=>o.load7),borderColor:'#f97316',borderWidth:2,pointRadius:0,tension:.3,yAxisID:'yL',order:2},
+    {type:'line',label:'Belastning 7d',data:S.map(o=>o.load7),borderColor:BR_LIGHT,borderWidth:2,pointRadius:0,tension:.3,yAxisID:'yL',order:2},
     {label:'Belastning',data:S.map(o=>o.load||null),backgroundColor:dim,barPercentage:1,categoryPercentage:.9,yAxisID:'yL',order:3}
   ]},options:{...base,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.raw==null?null:c.dataset.label+': '+hsFmt(c.raw,c.dataset.yAxisID==='yH'?1:0)+(c.dataset.yAxisID==='yH'?' ms':'')}}},
-    scales:{x:xAx,yH:{position:'left',grid:grd,ticks:{...tck,callback:v=>v+' ms'}},yL:{position:'right',grid:{display:false},beginAtZero:true,ticks:{...tck,color:'#f97316'}}}}});
+    scales:{x:xAx,yH:{position:'left',grid:grd,ticks:{...tck,callback:v=>v+' ms'}},yL:{position:'right',grid:{display:false},beginAtZero:true,ticks:{...tck,color:BR_LIGHT}}}}});
 
   // B) Stress och Body Battery
   kill('hsStress');
   CH.hsStress=new Chart(document.getElementById('hsStressChart'),{type:'line',data:{labels,datasets:[
+    ...brBand(S.map(o=>o.stressLo??null),S.map(o=>o.stressHi??null),hexA(HS_RED,.12)),
+    ...brBand(S.map(o=>o.bbLo??null),S.map(o=>o.bbHi??null)),
     {label:'Stress',data:S.map(o=>o.stress),showLine:false,pointRadius:1.8,pointBackgroundColor:hexA(HS_RED,.35),pointBorderWidth:0},
-    {label:'Body Battery-topp',data:S.map(o=>o.bb),showLine:false,pointRadius:1.8,pointBackgroundColor:'rgba(56,189,248,.35)',pointBorderWidth:0},
+    {label:'Body Battery-topp',data:S.map(o=>o.bb),showLine:false,pointRadius:1.8,pointBackgroundColor:'rgba(230,230,240,.3)',pointBorderWidth:0},
     {label:'Stress 7d',data:S.map(o=>o.stress7),borderColor:HS_RED,borderWidth:2.5,pointRadius:0,tension:.25,spanGaps:true},
-    {label:'Body Battery 7d',data:S.map(o=>o.bb7),borderColor:'#38bdf8',borderWidth:2.5,pointRadius:0,tension:.25,spanGaps:true}
+    {label:'Body Battery 7d',data:S.map(o=>o.bb7),borderColor:'#E8E8E8',borderWidth:2.5,pointRadius:0,tension:.25,spanGaps:true}
   ]},options:{...base,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.raw==null?null:c.dataset.label+': '+hsFmt(c.raw)}}},
     scales:{x:xAx,y:{grid:grd,min:0,max:100,ticks:tck}}}});
 
   // C) Somnens sammansattning
   kill('hsStage');
   CH.hsStage=new Chart(document.getElementById('hsStageChart'),{type:'bar',data:{labels,datasets:[
-    {type:'line',label:'Djup + REM',data:S.map(o=>o.dr7),borderColor:HS_RED,borderWidth:2.5,pointRadius:0,tension:.25,spanGaps:true,yAxisID:'yP',order:0},
-    {label:'Djup',data:S.map(o=>o.deep),backgroundColor:'rgba(59,130,246,.75)',stack:'s',barPercentage:1,categoryPercentage:.9,order:1},
-    {label:'REM',data:S.map(o=>o.rem),backgroundColor:'rgba(167,139,250,.7)',stack:'s',barPercentage:1,categoryPercentage:.9,order:1},
+    ...brBand(S.map(o=>o.drpLo??null),S.map(o=>o.drpHi??null),'rgba(255,255,255,.14)',{yAxisID:'yP',order:-1}),
+    {type:'line',label:'Djup + REM, 7d',data:S.map(o=>o.dr7),borderColor:BR_LIGHT,borderWidth:2.5,pointRadius:0,tension:.25,spanGaps:true,yAxisID:'yP',order:0},
+    {label:'Djup',data:S.map(o=>o.deep),backgroundColor:'rgba(249,56,34,.85)',stack:'s',barPercentage:1,categoryPercentage:.9,order:1},
+    {label:'REM',data:S.map(o=>o.rem),backgroundColor:'rgba(249,56,34,.38)',stack:'s',barPercentage:1,categoryPercentage:.9,order:1},
     {label:'Lätt',data:S.map(o=>o.light),backgroundColor:dim,stack:'s',barPercentage:1,categoryPercentage:.9,order:1}
   ]},options:{...base,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.raw==null?null:c.dataset.label+': '+(c.dataset.yAxisID==='yP'?hsFmt(c.raw)+' %':fmtHM(Math.round(c.raw*3600)))}}},
-    scales:{x:{...xAx,stacked:true},y:{stacked:true,grid:grd,ticks:{...tck,callback:v=>v+' h'}},yP:{position:'right',grid:{display:false},min:0,max:60,ticks:{...tck,color:HS_RED,callback:v=>v+'%'}}}}});
+    scales:{x:{...xAx,stacked:true},y:{stacked:true,grid:grd,ticks:{...tck,callback:v=>v+' h'}},yP:{position:'right',grid:{display:false},min:0,max:60,ticks:{...tck,color:BR_LIGHT,callback:v=>v+'%'}}}}});
 
   // D) Laggtider
   const T=S.map(o=>{const s=hsClock(o.sStart,o.date), e=hsClock(o.sEnd,o.date); return (s!=null&&e!=null&&e>s)?[s,e]:null;});
@@ -1727,9 +1742,13 @@ function hsRenderExtra(S,labels,xAx,base){
     const last14=T.slice(-14).filter(Boolean), st=last14.map(t=>t[0]), en=last14.map(t=>t[1]);
     const sdS=hsSd(st), sdE=hsSd(en);
     document.getElementById('hsTimingLead').innerHTML='Senaste 14 nätterna: läggdags i snitt <b>'+hsClockLbl(hsMean(st))+'</b> (± '+(sdS!=null?Math.round(sdS*60):'-')+' min), uppvaknande <b>'+hsClockLbl(hsMean(en))+'</b> (± '+(sdE!=null?Math.round(sdE*60):'-')+' min). Målet är under ± 30 min.';
+    const bed7=T.map((_,i)=>{ const w=T.slice(Math.max(0,i-6),i+1).filter(Boolean).map(t=>t[0]); return w.length>=3?hsMean(w):null; });
+    const bedBand=brRollBand(T.map(t=>t?t[0]:null),60,10);
     CH.hsTiming=new Chart(document.getElementById('hsTimingChart'),{type:'bar',data:{labels,datasets:[
-      {label:'Sömn',data:T,backgroundColor:T.map(t=>t&&sdS!=null&&Math.abs(t[0]-hsMean(st))*60>30?hexA(HS_RED,.75):'rgba(167,139,250,.6)'),borderRadius:2,barPercentage:1,categoryPercentage:.85}
-    ]},options:{...base,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.raw?hsClockLbl(c.raw[0])+' – '+hsClockLbl(c.raw[1]):null}}},
+      ...brBand(bedBand.lo,bedBand.hi,'rgba(255,255,255,.14)',{order:-1}),
+      {type:'line',label:'Läggdags, 7 dagars snitt',data:bed7,borderColor:BR_RED,borderWidth:2.5,pointRadius:0,tension:.25,spanGaps:true,order:0},
+      {label:'Sömn',data:T,backgroundColor:T.map(t=>t&&sdS!=null&&Math.abs(t[0]-hsMean(st))*60>30?hexA(HS_RED,.45):'rgba(230,230,240,.3)'),borderRadius:2,barPercentage:1,categoryPercentage:.85,order:1}
+    ]},options:{...base,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.raw==null?null:(Array.isArray(c.raw)?hsClockLbl(c.raw[0])+' – '+hsClockLbl(c.raw[1]):c.dataset.label+': '+hsClockLbl(c.raw))}}},
       scales:{x:xAx,y:{reverse:true,min:2,max:17,grid:grd,ticks:{...tck,stepSize:2,callback:v=>hsClockLbl(v)}}}}});
   }
 
@@ -1810,7 +1829,7 @@ function renderHRV(){
     {label:'Natt',data:S.map(o=>o.hrv),showLine:false,pointRadius:2,pointBackgroundColor:HS_DOT,pointBorderWidth:0},
     {label:'Baslinje',data:S.map(o=>o.base??null),borderColor:HS_LINE,borderDash:[5,4],borderWidth:1.5,pointRadius:0},
     {label:'7d snitt',data:S.map(o=>o.hrv7),borderColor:HS_RED,borderWidth:2.5,pointRadius:0,tension:.25,spanGaps:true}
-  ]},options:{...base,plugins:{legend:{display:false},tooltip:{filter:i=>i.dataset.label!=='Övre',callbacks:{label:c=>c.raw==null?null:c.dataset.label+': '+hsFmt(c.raw,1)+' ms'}}},
+  ]},options:{...base,plugins:{legend:{display:false},tooltip:{filter:i=>!i.dataset._band&&i.dataset.label!=='Övre',callbacks:{label:c=>c.raw==null?null:c.dataset.label+': '+hsFmt(c.raw,1)+' ms'}}},
     scales:{x:xAx,y:{grid:grd,ticks:{...tck,callback:v=>v+' ms'}}}}});
 
   // 2) Avvikelse i procent
@@ -1824,6 +1843,7 @@ function renderHRV(){
   // 3) Vilopuls
   kill('hsRhr');
   CH.hsRhr=new Chart(document.getElementById('hsRhrChart'),{type:'line',data:{labels,datasets:[
+    ...brBand(S.map(o=>o.rhrLo??null),S.map(o=>o.rhrHi??null)),
     {label:'Natt',data:S.map(o=>o.rhr),showLine:false,pointRadius:2,pointBackgroundColor:HS_DOT,pointBorderWidth:0},
     {label:'7d snitt',data:S.map(o=>o.rhr7),borderColor:HS_RED,borderWidth:2.5,pointRadius:0,tension:.25,spanGaps:true}
   ]},options:{...base,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.raw==null?null:c.dataset.label+': '+hsFmt(c.raw,1)+' bpm'}}},
@@ -1832,10 +1852,11 @@ function renderHRV(){
   // 4) Somn per natt
   kill('hsSleep');
   CH.hsSleep=new Chart(document.getElementById('hsSleepChart'),{type:'bar',data:{labels,datasets:[
+    ...brBand(S.map(o=>o.sleepLo??null),S.map(o=>o.sleepHi??null),'rgba(255,255,255,.14)',{order:-1}),
     {type:'line',label:'7d snitt',data:S.map(o=>o.sleep7),borderColor:HS_RED,borderWidth:2.5,pointRadius:0,tension:.25,spanGaps:true,order:0},
     {type:'line',label:'7 h',data:S.map(()=>7),borderColor:HS_LINE,borderDash:[5,4],borderWidth:1.5,pointRadius:0,order:1},
     {label:'Natt',data:S.map(o=>o.sleep),backgroundColor:'rgba(230,230,240,.22)',barPercentage:.75,categoryPercentage:1,order:2}
-  ]},options:{...base,plugins:{legend:{display:false},tooltip:{filter:i=>i.dataset.label!=='7 h',callbacks:{label:c=>c.raw==null?null:c.dataset.label+': '+fmtHM(Math.round(c.raw*3600))}}},
+  ]},options:{...base,plugins:{legend:{display:false},tooltip:{filter:i=>!i.dataset._band&&i.dataset.label!=='7 h',callbacks:{label:c=>c.raw==null?null:c.dataset.label+': '+fmtHM(Math.round(c.raw*3600))}}},
     scales:{x:xAx,y:{grid:grd,min:3,suggestedMax:9,ticks:{...tck,callback:v=>v+' h'}}}}});
 
   // 5) Veckomonster
@@ -1943,16 +1964,16 @@ function renderRunDynDrift(){
     data:{
       labels: blocks.map((b,i)=>'Block '+(i+1)),
       datasets:[
-        {data:blocks.map(b=>b.ground_contact_ms), borderColor:'#f97316', backgroundColor:'transparent', tension:.3, pointRadius:4, yAxisID:'yGCT'},
-        {data:blocks.map(b=>b.vertical_osc_mm), borderColor:'#38bdf8', backgroundColor:'transparent', tension:.3, pointRadius:4, yAxisID:'yVO'}
+        {data:blocks.map(b=>b.ground_contact_ms), borderColor:'#F93822', backgroundColor:'transparent', tension:.3, pointRadius:4, yAxisID:'yGCT'},
+        {data:blocks.map(b=>b.vertical_osc_mm), borderColor:'#E8E8E8', backgroundColor:'transparent', tension:.3, pointRadius:4, yAxisID:'yVO'}
       ]
     },
     options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
       plugins:{legend:{display:false}},
       scales:{
         x:{grid:grd,ticks:tck},
-        yGCT:{position:'left',grid:grd,ticks:{...tck,callback:v=>v+'ms'},title:{display:true,text:'Marktid (ms)',color:'#f97316'}},
-        yVO:{position:'right',grid:{display:false},ticks:{...tck,callback:v=>v+'mm'},title:{display:true,text:'Vert. osc (mm)',color:'#38bdf8'}}
+        yGCT:{position:'left',grid:grd,ticks:{...tck,callback:v=>v+'ms'},title:{display:true,text:'Marktid (ms)',color:'#F93822'}},
+        yVO:{position:'right',grid:{display:false},ticks:{...tck,callback:v=>v+'mm'},title:{display:true,text:'Vert. osc (mm)',color:'#E8E8E8'}}
       }}
   });
 }
@@ -2030,14 +2051,15 @@ function renderAnalysis(){
 function aRenderCharts(weeks,M){
   const labels=weeks.map(aWeekLabel), byKey={}; M.forEach(m=>byKey[m.key]=m);
   A_GRAPHS.forEach((sel,gi)=>{ const cid='anChart'+gi; kill(cid); const el=document.getElementById(cid); if(!el)return;
-    const cols=['#f97316','#38bdf8'], ax=['yL','yR'], ds=[];
+    const cols=[BR_RED,BR_LIGHT], ax=['yL','yR'], ds=[];
     sel.forEach((key,si)=>{ if(!key||!byKey[key])return;
+      { const v=weeks.map(w=>{ const x=aVal(w,key); return x==null||isNaN(+x)?null:+x; }), bnd=brRollBand(v,8,4); if(v.every(x=>x==null||x>=0)) bnd.lo=bnd.lo.map(x=>x==null?null:Math.max(0,x)); ds.push(...brBand(bnd.lo,bnd.hi,hexA(cols[si],.10),{yAxisID:ax[si]})); }
       ds.push({label:byKey[key].label,data:weeks.map(w=>aVal(w,key)),borderColor:cols[si],backgroundColor:'transparent',yAxisID:ax[si],tension:.3,pointRadius:3,spanGaps:true,borderWidth:2}); });
     CH[cid]=new Chart(el.getContext('2d'),{type:'line',data:{labels,datasets:ds},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
       plugins:{legend:{display:true,labels:{boxWidth:10,font:{size:10},color:'#9090a8'}}},
       scales:{x:{grid:grd,ticks:{...tck,maxRotation:45,minRotation:30,font:{size:9}}},
-        yL:{position:'left',grid:grd,ticks:{...tck,color:'#f97316'}},
-        yR:{position:'right',grid:{display:false},ticks:{...tck,color:'#38bdf8'}}}}}); });
+        yL:{position:'left',grid:grd,ticks:{...tck,color:'#F93822'}},
+        yR:{position:'right',grid:{display:false},ticks:{...tck,color:'#E8E8E8'}}}}}); });
 }
 function aSportLabel(s){ return ({running:'Lopning',treadmill_running:'Lopband',track_running:'Banlopning',trail_running:'Trail',street_running:'Gatulopning',cycling:'Cykling',indoor_cycling:'Spinning',lap_swimming:'Simning',open_water_swimming:'Oppet vatten',hiking:'Vandring',walking:'Promenad',strength_training:'Styrka'})[s]||s||'-'; }
 function aZoneBarOpts(unit){ return {responsive:true,maintainAspectRatio:false,

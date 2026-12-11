@@ -121,25 +121,130 @@ def login_interactive():
             pass
 
     print("\nLogin successful. Token saved to the 'token' folder.")
+    # Upload it too, so the cloud sync (GitHub Actions) picks it up on its next
+    # run. No need to update the GARMIN_TOKEN_B64 secret any more.
+    if save_token_to_supabase(source="login"):
+        print("The cloud sync will use this login from its next run.")
+    else:
+        print("(Supabase key not set, so the cloud sync was not updated.")
+        print(" Run 'Set Supabase Key.bat' and log in again, or update the GitHub secret.)")
     print("You won't need to log in again unless Garmin expires the token.")
 
 
+TOKEN_FILE = os.path.join(TOKEN_DIR, "garmin_tokens.json")
+TOKEN_ACCOUNT = "eric"
+
+
+def _token_exp(token_json):
+    """Expiry (unix seconds) of the access token inside a garmin_tokens.json
+    payload, read from the JWT 'exp' claim without verifying it. 0 if unknown.
+    Used only to pick the newest of several saved tokens."""
+    import base64
+    try:
+        tok = json.loads(token_json).get("di_token") or ""
+        part = tok.split(".")[1]
+        part += "=" * (-len(part) % 4)
+        exp = json.loads(base64.urlsafe_b64decode(part)).get("exp")
+        return float(exp) if exp is not None else 0.0
+    except Exception:  # noqa: BLE001
+        return 0.0
+
+
+def _sb_token_get(url, key):
+    """Read the saved Garmin token from Supabase (table garmin_tokens)."""
+    try:
+        r = requests.get(
+            f"{url}/rest/v1/garmin_tokens",
+            params={"select": "token_json", "account": f"eq.{TOKEN_ACCOUNT}"},
+            headers={"apikey": key, "Authorization": f"Bearer {key}"},
+            timeout=30,
+        )
+        r.raise_for_status()
+        rows = r.json()
+        return rows[0]["token_json"] if rows else None
+    except Exception as e:  # noqa: BLE001
+        print(f"  (could not read Garmin token from Supabase: {e})")
+        return None
+
+
+def save_token_to_supabase(garmin=None, source="sync"):
+    """Write the current Garmin token back to Supabase so the next run starts
+    from the refreshed token. GitHub Actions throws the token folder away after
+    each run, and the refresh token in the GARMIN_TOKEN_B64 secret only lives
+    about a month, so without this the cloud sync stops after ~30 days."""
+    url, key = load_supabase()
+    if not key:
+        return False
+    try:
+        if garmin is not None:
+            # Make sure the file holds the latest in-memory tokens.
+            dumper = getattr(garmin, "garth", None) or getattr(garmin, "client", None)
+            if dumper is not None:
+                dumper.dump(TOKEN_DIR)
+        with open(TOKEN_FILE, encoding="utf-8") as f:
+            token_json = f.read()
+        exp = _token_exp(token_json)
+        row = {
+            "account": TOKEN_ACCOUNT,
+            "token_json": token_json,
+            "token_exp": datetime.fromtimestamp(exp, tz=ZoneInfo("UTC")).isoformat() if exp else None,
+            "source": source,
+            "updated_at": datetime.now(ZoneInfo("UTC")).isoformat(),
+        }
+        sb_upsert(url, key, "garmin_tokens", row, on_conflict="account")
+        print("Garmin token saved to Supabase.")
+        return True
+    except Exception as e:  # noqa: BLE001
+        print(f"  ! Could not save Garmin token to Supabase: {e}")
+        return False
+
+
 def load_client():
-    """Resume a session from the saved token. In the cloud (GitHub Actions) the
-    token comes from the GARMIN_TOKEN_B64 secret; locally it's the ./token dir."""
+    """Resume a session from a saved token.
+
+    Candidates: the token in Supabase (kept fresh by every run), the
+    GARMIN_TOKEN_B64 secret and the local ./token folder. The one whose access
+    token expires last is tried first; if Garmin rejects it, the next is tried.
+    A fresh login (Login to Garmin.bat) always wins because it is newest."""
+    import base64
+    candidates = []
+    url, key = load_supabase()
+    if key:
+        t = _sb_token_get(url, key)
+        if t:
+            candidates.append(("Supabase", t))
     tok_b64 = os.environ.get("GARMIN_TOKEN_B64")
     if tok_b64:
-        import base64
-        os.makedirs(TOKEN_DIR, exist_ok=True)
-        with open(os.path.join(TOKEN_DIR, "garmin_tokens.json"), "wb") as f:
-            f.write(base64.b64decode(tok_b64))
-    if not os.path.isdir(TOKEN_DIR) or not os.listdir(TOKEN_DIR):
+        try:
+            candidates.append(("GARMIN_TOKEN_B64", base64.b64decode(tok_b64).decode("utf-8")))
+        except Exception as e:  # noqa: BLE001
+            print(f"  (GARMIN_TOKEN_B64 is not valid base64: {e})")
+    if os.path.exists(TOKEN_FILE):
+        with open(TOKEN_FILE, encoding="utf-8") as f:
+            candidates.append(("local token folder", f.read()))
+    if not candidates:
         print("No saved login found. Double-click 'Login to Garmin.bat' first")
         print("(or run: python garmin_sync.py login).")
         sys.exit(1)
-    garmin = Garmin()
-    garmin.login(TOKEN_DIR)
-    return garmin
+
+    candidates.sort(key=lambda c: _token_exp(c[1]), reverse=True)
+    last_err = None
+    for name, token_json in candidates:
+        os.makedirs(TOKEN_DIR, exist_ok=True)
+        with open(TOKEN_FILE, "w", encoding="utf-8") as f:
+            f.write(token_json)
+        try:
+            garmin = Garmin()
+            garmin.login(TOKEN_DIR)
+            print(f"Logged in to Garmin with token from {name}.")
+            save_token_to_supabase(garmin, source=f"login:{name}")
+            return garmin
+        except Exception as e:  # noqa: BLE001
+            last_err = e
+            print(f"  Garmin rejected the token from {name}: {type(e).__name__}: {e}")
+    print("\nNo saved Garmin token works any more. Log in again on the PC with")
+    print("'Login to Garmin.bat' (it also uploads the new token to Supabase).")
+    raise SystemExit(f"Garmin login failed: {last_err}")
 
 
 def export_token():
@@ -243,6 +348,8 @@ def push_wellness_supabase(url, key, w):
         "sleep_rem_min": mins(w.get("sleep_rem_seconds")),
         "sleep_awake_min": mins(w.get("sleep_awake_seconds")),
         "resting_hr": w.get("resting_hr"),
+        "sleep_start_local": w.get("sleep_start_local"),
+        "sleep_end_local": w.get("sleep_end_local"),
     }, on_conflict="date")
 
     sb_upsert(url, key, "daily_recovery_metrics", {
@@ -702,6 +809,18 @@ def collect_intensity(garmin, activity_id, type_key=None):
 # --------------------------------------------------------------------------- #
 # Data extraction (defensive — every field via .get)
 # --------------------------------------------------------------------------- #
+def local_wallclock(ms):
+    """Garmin's *TimestampLocal fields are epoch-ms of the local wall clock.
+    Read them as UTC to get the local time back, e.g. '2026-11-08T23:14:00'."""
+    if not ms:
+        return None
+    try:
+        dt = datetime.fromtimestamp(int(ms) / 1000, tz=ZoneInfo("UTC"))
+    except (TypeError, ValueError, OverflowError, OSError):
+        return None
+    return dt.strftime("%Y-%m-%dT%H:%M:%S")
+
+
 def collect_wellness(garmin, cdate):
     d = cdate.isoformat()
     stats = safe(garmin.get_stats, d) or {}
@@ -742,6 +861,8 @@ def collect_wellness(garmin, cdate):
         "sleep_rem_seconds": daily_sleep.get("remSleepSeconds"),
         "sleep_awake_seconds": daily_sleep.get("awakeSleepSeconds"),
         "sleep_score": (sleep_scores.get("overall", {}) or {}).get("value"),
+        "sleep_start_local": local_wallclock(daily_sleep.get("sleepStartTimestampLocal")),
+        "sleep_end_local": local_wallclock(daily_sleep.get("sleepEndTimestampLocal")),
         "hrv_last_night_avg": hrv_summary.get("lastNightAvg"),
         "hrv_status": hrv_summary.get("status"),
         "hrv_weekly_avg": hrv_summary.get("weeklyAvg"),
@@ -890,6 +1011,14 @@ def intensity_markdown(intensity):
 # --------------------------------------------------------------------------- #
 def run_sync(days, no_wellness=False, only_new=False):
     garmin = load_client()
+    try:
+        _run_sync(garmin, days, no_wellness, only_new)
+    finally:
+        # Garmin may have refreshed the token during the run: keep the newest.
+        save_token_to_supabase(garmin, source="sync")
+
+
+def _run_sync(garmin, days, no_wellness=False, only_new=False):
     sb_url, sb_key = load_supabase()
     sb_on = bool(sb_key)
     sb_counts = {"sleep": 0, "recovery": 0, "runs": 0, "blocks": 0, "skipped": 0, "errors": 0}
