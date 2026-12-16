@@ -1187,7 +1187,7 @@ function renderCal(){
       let h='<div class="cal-day-date">'+day.getDate()+'/'+(day.getMonth()+1)+'</div>';
       plansOn(ds).filter(p=>planSportFilter(p,sport)).forEach(p=>{ h+=planChip(p); });
       (byDate[ds]||[]).forEach(a=>{
-        const col=passColor(a), bang=passLong(a)?' <b style="color:var(--text)">!</b>':'';
+        const col=passColor(a), bang=(passLong(a)?' <b style="color:var(--text)">!</b>':'')+(a._manual?' <span title="Distans och fart manuellt rättade" style="color:var(--text)">&#9998;</span>':'');
         h+='<div class="cal-activity" style="background:'+hexA(col,.16)+';border-color:'+hexA(col,.55)+'"><span class="act-km" style="color:'+col+'">'+aSportShort(a.sport_type)+' '+(a.distance_km||0)+'km'+bang+'</span>'+fmtHM(a.duration_seconds||0)+'</div>';
       });
       div.innerHTML=h; div.onclick=()=>openPlanModal(ds); grid.appendChild(div);
@@ -2171,7 +2171,30 @@ async function connectSupabase(){
   catch(e){alert('Fel: '+e.message);}
   finally{btn.textContent='Anslut';btn.disabled=false;}
 }
+// Manuellt inlagda pass (utan garmin_activity_id) rättar Garmins pass samma dag och sport,
+// t.ex. löpband där klockans fart är fel. Den manuella radens värden (distans, tid, fartzoner,
+// senbelastning) ersätter Garmins; Garmins puls, pulszoner, load och training effect behålls.
+// Finns inget Garmin-pass att slå ihop med visas den manuella raden som ett eget pass.
+const MANUAL_SKIP=new Set(['id','created_at','garmin_activity_id','date','sport_type']);
+function mergeManualActivities(acts){
+  const garmin=acts.filter(a=>a.garmin_activity_id!=null), manual=acts.filter(a=>a.garmin_activity_id==null), used=new Set(), extra=[];
+  manual.forEach(m=>{
+    const cands=garmin.filter(g=>!used.has(g)&&g.date===m.date&&g.sport_type===m.sport_type);
+    if(!cands.length){ extra.push(m); return; }
+    // Flera kandidater samma dag: ta den med närmast duration
+    const g=cands.sort((a,b)=>Math.abs((a.duration_seconds||0)-(m.duration_seconds||0))-Math.abs((b.duration_seconds||0)-(m.duration_seconds||0)))[0];
+    used.add(g);
+    Object.keys(m).forEach(k=>{ if(!MANUAL_SKIP.has(k)&&m[k]!=null) g[k]=m[k]; });
+    // Fartzoner: den manuella raden gäller i sin helhet (nollställ Garmins zoner som den inte anger)
+    if(Object.keys(m).some(k=>/^pace_zone_\d_sec$/.test(k)&&m[k]!=null))
+      for(let z=0;z<=6;z++){ const k='pace_zone_'+z+'_sec'; g[k]=m[k]!=null?m[k]:0; }
+    g._manual=true;
+  });
+  return garmin.concat(extra).sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+}
+
 function applyData(d,label){
+  d.activities=mergeManualActivities(d.activities||[]);
   DATA=d;
   document.getElementById('dbPill').classList.add('live');
   document.getElementById('dbStatus').textContent=label;

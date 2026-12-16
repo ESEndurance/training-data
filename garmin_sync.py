@@ -156,7 +156,7 @@ def _sb_token_get(url, key):
         r = requests.get(
             f"{url}/rest/v1/garmin_tokens",
             params={"select": "token_json", "account": f"eq.{TOKEN_ACCOUNT}"},
-            headers={"apikey": key, "Authorization": f"Bearer {key}"},
+            headers=_sb_headers(key),
             timeout=30,
         )
         r.raise_for_status()
@@ -302,11 +302,15 @@ def load_supabase():
 
 
 def _sb_headers(key, prefer=None):
+    """Headers for Supabase REST. Works with both the legacy service_role key
+    (a JWT, also sent as Bearer) and the new sb_secret_ keys, which are not
+    JWTs and belong only in the apikey header."""
     h = {
         "apikey": key,
-        "Authorization": f"Bearer {key}",
         "Content-Type": "application/json",
     }
+    if key.startswith("eyJ"):
+        h["Authorization"] = f"Bearer {key}"
     if prefer:
         h["Prefer"] = prefer
     return h
